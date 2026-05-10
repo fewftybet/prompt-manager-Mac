@@ -77,6 +77,10 @@ cat > "${APP_BUNDLE}/Contents/Info.plist" << EOF
     <string>6.0</string>
     <key>CFBundleSpokenName</key>
     <string>Prompt Manager</string>
+    <key>LSApplicationCategoryType</key>
+    <string>public.app-category.productivity</string>
+    <key>LSUIElement</key>
+    <false/>
 </dict>
 </plist>
 EOF
@@ -91,14 +95,24 @@ echo ""
 
 # 创建启动脚本
 echo "[6/7] 创建启动脚本..."
-cat > "${APP_BUNDLE}/Contents/MacOS/PromptManager" << 'EOF'
+
+# 找到带有 PyObjC 的 Python 路径
+PYTHON_PATH=$(which python3)
+if [ -z "$PYTHON_PATH" ]; then
+    PYTHON_PATH="/usr/local/bin/python3"
+fi
+
+cat > "${APP_BUNDLE}/Contents/MacOS/PromptManager" << EOF
 #!/bin/bash
-DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
-cd "${DIR}/../Resources"
-exec python3 native_macos_app/simple_main.py
+# 启动应用 - 使用 Python 启动器
+SCRIPT_DIR="\$( cd "\$( dirname "\${BASH_SOURCE[0]}" )" && pwd )"
+RESOURCES_DIR="\${SCRIPT_DIR}/../Resources"
+
+# 启动应用（使用 launcher.py）
+exec "$PYTHON_PATH" "\${RESOURCES_DIR}/native_macos_app/launcher.py"
 EOF
 chmod +x "${APP_BUNDLE}/Contents/MacOS/PromptManager"
-echo "  ✓ 启动脚本创建完成"
+echo "  ✓ 启动脚本创建完成 (使用 Python: $PYTHON_PATH)"
 echo ""
 
 # 创建 PkgInfo
@@ -134,8 +148,16 @@ rm -rf "${DMG_CONTENT_DIR}"
 # 签名
 echo "代码签名..."
 if command -v codesign &> /dev/null; then
-    codesign --deep --force --sign - "${APP_BUNDLE}" 2>&1 | tail -1
+    # 先移除所有现有签名
+    codesign --remove-signature "${APP_BUNDLE}" 2>/dev/null || true
+    # 使用 ad-hoc 签名（- 表示 ad-hoc）
+    codesign --deep --force --sign - --timestamp=none \
+        --options runtime \
+        "${APP_BUNDLE}" 2>&1 | tail -1
     echo "  ✓ 应用已签名"
+    
+    # 验证签名
+    codesign --verify --verbose "${APP_BUNDLE}" 2>&1 | head -3
 fi
 echo ""
 
