@@ -1,0 +1,65 @@
+{
+  "categories": [
+    {
+      "name": "写作助手",
+      "color": "#3B82F6",
+      "icon": "✍️",
+      "sort_order": 0
+    },
+    {
+      "name": "代码生成",
+      "color": "#10B981",
+      "icon": "💻",
+      "sort_order": 1
+    },
+    {
+      "name": "数据分析",
+      "color": "#F59E0B",
+      "icon": "📊",
+      "sort_order": 2
+    },
+    {
+      "name": "创意写作",
+      "color": "#EC4899",
+      "icon": "🎨",
+      "sort_order": 3
+    },
+    {
+      "name": "学习辅导",
+      "color": "#8B5CF6",
+      "icon": "📚",
+      "sort_order": 4
+    }
+  ],
+  "prompts": [
+    {
+      "title": "文章润色",
+      "content": "请帮我润色以下文章，使其更加流畅、专业和易读：\n\n[在此粘贴文章内容]",
+      "description": "用于文章润色和优化的提示词",
+      "category_id": 1,
+      "is_favorite": true,
+      "tags": []
+    },
+    {
+      "title": "代码审查",
+      "content": "请审查以下代码，指出潜在的问题、改进建议，并提供优化后的代码：\n\n```[编程语言]\n[在此粘贴代码]\n```",
+      "description": "用于代码审查和质量改进",
+      "category_id": 2,
+      "is_favorite": false,
+      "tags": []
+    },
+    {
+      "title": "数据分析报告",
+      "content": "请分析以下数据，并提供详细的分析报告，包括：\n1. 数据概览\n2. 关键发现\n3. 趋势分析\n4. 建议和改进措施\n\n数据：[在此粘贴数据]",
+      "description": "生成数据分析报告",
+      "category_id": 3,
+      "is_favorite": false,
+      "tags": []
+    }
+  ],
+  "tags": [
+    {"name": "常用", "color": "#3B82F6"},
+    {"name": "重要", "color": "#EF4444"},
+    {"name": "待优化", "color": "#F59E0B"}
+  ]
+}
